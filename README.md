@@ -103,5 +103,4 @@ Copyright notice is as follows:
 
 ```txt
 Copyright (C) 2025 horyu
-Portions generated with the assistance of Grok Code Fast 1.
 ```
