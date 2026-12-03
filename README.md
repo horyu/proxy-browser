@@ -40,7 +40,7 @@ After installation, ensure mise is activated in your shell (follow the post-inst
 3. Install Playwright browsers:
 
    ```bash
-   pnpx playwright install --with-deps
+   pnpm exec playwright install --with-deps
    ```
 
 4. Configure proxy settings in `.env` file (copy from `.env.example`):
@@ -83,6 +83,17 @@ After installation, ensure mise is activated in your shell (follow the post-inst
    ```
 
 This will launch the selected browser with the proxy settings applied. The `:storage` variants automatically load and save browser state (cookies, localStorage, etc.).
+
+## Updating
+
+Run the following commands from the repository directory to update the source, Node.js/pnpm, dependencies, and Playwright browsers:
+
+```bash
+git pull --ff-only
+mise upgrade
+pnpm install --frozen-lockfile
+pnpm exec playwright install --with-deps
+```
 
 ## License
 
