@@ -1,8 +1,8 @@
 {
   "name": "proxy-browser",
   "version": "1.0.0",
+  "private": true,
   "description": "Launch Chrome, Safari, or Firefox with proxy settings using Playwright",
-  "main": "index.js",
   "type": "module",
   "scripts": {
     "chrome": "node --env-file=.env index.js chrome",
@@ -16,6 +16,5 @@
     "playwright": "1.65.1"
   },
   "devDependencies": {},
-  "keywords": [],
-  "author": ""
+  "author": "horyu"
 }
