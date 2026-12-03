@@ -50,6 +50,8 @@ After installation, ensure mise is activated in your shell (follow the post-inst
    # Edit .env with your proxy details
    ```
 
+   Set `NAVIGATION_TIMEOUT_MS` in `.env` to control the initial page navigation timeout in milliseconds (default: `30000`). Use `0` to disable the timeout. Unset or blank values use the default; invalid values cause an error before the browser launches. This setting does not affect the browser launch timeout.
+
 5. Run the project with your preferred browser:
 
    **Chrome:**

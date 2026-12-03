@@ -42,6 +42,12 @@ function setupStorageManagement(context, storageFileName) {
 }
 
 async function main() {
+  const timeoutValue = process.env.NAVIGATION_TIMEOUT_MS?.trim();
+  const navigationTimeout = timeoutValue ? Number(timeoutValue) : 30000;
+  if (!Number.isSafeInteger(navigationTimeout) || navigationTimeout < 0) {
+    throw new Error('NAVIGATION_TIMEOUT_MS must be a non-negative integer in milliseconds (0 disables the timeout).');
+  }
+
   const proxy = {
     server: process.env.PROXY_SERVER,
     username: process.env.PROXY_USERNAME,
@@ -100,7 +106,9 @@ async function main() {
   const context = await browser.newContext(contextOptions);
   const page = await context.newPage();
 
-  await page.goto(process.env.TARGET_URL || 'https://example.com');
+  await page.goto(process.env.TARGET_URL || 'https://example.com', {
+    timeout: navigationTimeout,
+  });
 
   // ストレージ管理を設定（有効な場合のみ）
   // ストレージなしの場合は、保存すべき状態がないためクリーンアップ処理は不要
