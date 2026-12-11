@@ -1,5 +1,6 @@
-import { existsSync } from 'fs';
+import { existsSync } from 'node:fs';
 import { chromium, firefox, webkit } from 'playwright';
+import type { BrowserContext, BrowserContextOptions, BrowserType, LaunchOptions } from 'playwright';
 
 /**
  * ストレージ管理を設定する
@@ -9,14 +10,11 @@ import { chromium, firefox, webkit } from 'playwright';
  * - プログラム終了時（SIGINT/SIGTERM）のみストレージを保存する
  * - LaunchOptionsでhandleSIGINT/SIGTERM/SIGHUPをfalseに設定することで、
  *   Playwrightのデフォルトハンドラーを無効化し、独自のハンドラーで処理する
- *
- * @param {import('playwright').BrowserContext} context
- * @param {string} storageFileName
  */
-function setupStorageManagement(context, storageFileName) {
+function setupStorageManagement(context: BrowserContext, storageFileName: string) {
   let isShuttingDown = false;
 
-  const handleShutdown = async (signal) => {
+  const handleShutdown = async (signal: 'SIGINT' | 'SIGTERM') => {
     if (isShuttingDown) return;
     isShuttingDown = true;
 
@@ -25,7 +23,7 @@ function setupStorageManagement(context, storageFileName) {
       await context.storageState({ path: storageFileName });
       console.log(`Storage state saved to ${storageFileName}`);
     } catch (error) {
-      console.error('Failed to save storage state:', error.message);
+      console.error('Failed to save storage state:', error instanceof Error ? error.message : error);
     } finally {
       await context.browser()?.close();
     }
@@ -48,17 +46,22 @@ async function main() {
     throw new Error('NAVIGATION_TIMEOUT_MS must be a non-negative integer in milliseconds (0 disables the timeout).');
   }
 
+  const proxyServer = process.env.PROXY_SERVER;
+  if (!proxyServer) {
+    throw new Error('PROXY_SERVER must be set.');
+  }
+
   const proxy = {
-    server: process.env.PROXY_SERVER,
+    server: proxyServer,
     username: process.env.PROXY_USERNAME,
     password: process.env.PROXY_PASSWORD,
   };
 
   // コマンドライン引数からブラウザを選択（デフォルトはsafari）
-  // 使用例: node index.js chrome --with-storage
+  // 使用例: bun index.ts chrome --with-storage
   const args = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
   const browserType = (args[0] || 'safari').toLowerCase();
-  let browserEngine;
+  let browserEngine: BrowserType;
 
   switch (browserType) {
     case 'chrome':
@@ -78,8 +81,7 @@ async function main() {
   // ストレージ機能を有効にするかどうか
   const withStorage = process.argv.includes('--with-storage');
 
-  /** @type {import('playwright').LaunchOptions} */
-  const launchOptions = {
+  const launchOptions: LaunchOptions = {
     headless: false,
     // ストレージ有効時はPlaywrightのデフォルトシグナルハンドリングを無効化
     // 独自のシグナルハンドラーでストレージを保存してから終了する
@@ -92,8 +94,7 @@ async function main() {
 
   const browser = await browserEngine.launch(launchOptions);
 
-  /** @type {import('playwright').BrowserContextOptions} */
-  let contextOptions = { proxy };
+  const contextOptions: BrowserContextOptions = { proxy };
 
   // ブラウザごとのストレージファイル名
   const storageFileName = `storage-state-${browserType}.json`;
