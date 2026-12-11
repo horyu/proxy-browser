@@ -4,7 +4,7 @@ This project launches Chrome, Safari, or Firefox with proxy settings configured 
 
 ## Prerequisites
 
-This project uses [mise](https://mise.jdx.dev/) for managing Node.js and pnpm versions.
+This project uses [mise](https://mise.jdx.dev/) to install the pinned Bun version. Bun installs dependencies and runs the TypeScript entry point directly.
 
 ### Installing mise
 
@@ -34,13 +34,13 @@ After installation, ensure mise is activated in your shell (follow the post-inst
 
    ```bash
    mise install
-   pnpm install
+   bun install --frozen-lockfile
    ```
 
 3. Install Playwright browsers:
 
    ```bash
-   pnpm exec playwright install --with-deps
+   bun --bun run playwright install --with-deps
    ```
 
 4. Configure proxy settings in `.env` file (copy from `.env.example`):
@@ -57,45 +57,49 @@ After installation, ensure mise is activated in your shell (follow the post-inst
    **Chrome:**
 
    ```bash
-   pnpm run chrome
+   bun run chrome
    # With storage state:
-   pnpm run chrome:storage
+   bun run chrome:storage
    ```
 
    **Safari (default):**
 
    ```bash
-   pnpm run safari
+   bun run safari
    # With storage state:
-   pnpm run safari:storage
+   bun run safari:storage
    ```
 
    **Firefox:**
 
    ```bash
-   pnpm run firefox
+   bun run firefox
    # With storage state:
-   pnpm run firefox:storage
+   bun run firefox:storage
    ```
 
-   You can also run directly with Node.js:
+   You can also run the launcher directly:
 
    ```bash
-   node --env-file=.env index.js [chrome|safari|firefox] [--with-storage]
+   bun index.ts [chrome|safari|firefox] [--with-storage]
    ```
 
 This will launch the selected browser with the proxy settings applied. The `:storage` variants automatically load and save browser state (cookies, localStorage, etc.).
 
 ## Updating
 
-Run the following commands from the repository directory to update the source, Node.js/pnpm, dependencies, and Playwright browsers:
+Run the following commands from the repository directory to update the source, Bun, dependencies, and Playwright browsers:
 
 ```bash
 git pull --ff-only
-mise upgrade
-pnpm install --frozen-lockfile
-pnpm exec playwright install --with-deps
+mise install
+bun install --frozen-lockfile
+bun --bun run playwright install --with-deps
 ```
+
+## Dependency updates
+
+Enable Renovate for this repository and require the `Bun type check` status check on `main`. Renovate attempts to merge Bun and Playwright updates separately after their checks pass. CI checks TypeScript with `bun check`.
 
 ## License
 

@@ -1,3 +1,2 @@
 [tools]
-node = "lts"
-pnpm = "latest"
+bun = "1.4.5"
