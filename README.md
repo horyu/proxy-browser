@@ -4,7 +4,7 @@ This project launches Chrome, Safari, or Firefox with proxy settings configured 
 
 ## Prerequisites
 
-This project uses [mise](https://mise.jdx.dev/) to install the pinned Bun version. Bun installs dependencies and runs the TypeScript entry point directly.
+This project uses [mise](https://mise.jdx.dev/) to install Bun. The `mise.lock` file records the Bun version, download URL, and checksum for each supported platform. Bun installs dependencies and runs the TypeScript entry point directly.
 
 ### Installing mise
 
@@ -98,6 +98,8 @@ bun --bun run playwright install --with-deps
 ```
 
 ## Dependency updates
+
+To upgrade Bun manually to the latest release, run `mise upgrade --bump bun` and commit the changes to `.mise.toml` and `mise.lock`.
 
 Enable Renovate for this repository and require the `Bun type check` status check on `main`. Renovate attempts to merge Bun and Playwright updates separately after their checks pass. CI checks TypeScript with `bun check`.
 
