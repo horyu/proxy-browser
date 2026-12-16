@@ -1,6 +1,11 @@
-import { existsSync } from 'node:fs';
-import { chromium, firefox, webkit } from 'playwright';
-import type { BrowserContext, BrowserContextOptions, BrowserType, LaunchOptions } from 'playwright';
+import { existsSync } from "node:fs";
+import { chromium, firefox, webkit } from "playwright";
+import type {
+  BrowserContext,
+  BrowserContextOptions,
+  BrowserType,
+  LaunchOptions,
+} from "playwright";
 
 /**
  * ストレージ管理を設定する
@@ -11,10 +16,13 @@ import type { BrowserContext, BrowserContextOptions, BrowserType, LaunchOptions 
  * - LaunchOptionsでhandleSIGINT/SIGTERM/SIGHUPをfalseに設定することで、
  *   Playwrightのデフォルトハンドラーを無効化し、独自のハンドラーで処理する
  */
-function setupStorageManagement(context: BrowserContext, storageFileName: string) {
+function setupStorageManagement(
+  context: BrowserContext,
+  storageFileName: string,
+) {
   let isShuttingDown = false;
 
-  const handleShutdown = async (signal: 'SIGINT' | 'SIGTERM') => {
+  const handleShutdown = async (signal: "SIGINT" | "SIGTERM") => {
     if (isShuttingDown) return;
     isShuttingDown = true;
 
@@ -23,19 +31,22 @@ function setupStorageManagement(context: BrowserContext, storageFileName: string
       await context.storageState({ path: storageFileName });
       console.log(`Storage state saved to ${storageFileName}`);
     } catch (error) {
-      console.error('Failed to save storage state:', error instanceof Error ? error.message : error);
+      console.error(
+        "Failed to save storage state:",
+        error instanceof Error ? error.message : error,
+      );
     } finally {
       await context.browser()?.close();
     }
     process.exit(0);
   };
 
-  process.on('SIGINT', async () => {
-    await handleShutdown('SIGINT');
+  process.on("SIGINT", async () => {
+    await handleShutdown("SIGINT");
   });
 
-  process.on('SIGTERM', async () => {
-    await handleShutdown('SIGTERM');
+  process.on("SIGTERM", async () => {
+    await handleShutdown("SIGTERM");
   });
 }
 
@@ -43,12 +54,14 @@ async function main() {
   const timeoutValue = process.env.NAVIGATION_TIMEOUT_MS?.trim();
   const navigationTimeout = timeoutValue ? Number(timeoutValue) : 30000;
   if (!Number.isSafeInteger(navigationTimeout) || navigationTimeout < 0) {
-    throw new Error('NAVIGATION_TIMEOUT_MS must be a non-negative integer in milliseconds (0 disables the timeout).');
+    throw new Error(
+      "NAVIGATION_TIMEOUT_MS must be a non-negative integer in milliseconds (0 disables the timeout).",
+    );
   }
 
   const proxyServer = process.env.PROXY_SERVER;
   if (!proxyServer) {
-    throw new Error('PROXY_SERVER must be set.');
+    throw new Error("PROXY_SERVER must be set.");
   }
 
   const proxy = {
@@ -59,27 +72,27 @@ async function main() {
 
   // コマンドライン引数からブラウザを選択（デフォルトはsafari）
   // 使用例: bun index.ts chrome --with-storage
-  const args = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
-  const browserType = (args[0] || 'safari').toLowerCase();
+  const args = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
+  const browserType = (args[0] || "safari").toLowerCase();
   let browserEngine: BrowserType;
 
   switch (browserType) {
-    case 'chrome':
-    case 'chromium':
+    case "chrome":
+    case "chromium":
       browserEngine = chromium;
       break;
-    case 'firefox':
+    case "firefox":
       browserEngine = firefox;
       break;
-    case 'safari':
-    case 'webkit':
+    case "safari":
+    case "webkit":
     default:
       browserEngine = webkit;
       break;
   }
 
   // ストレージ機能を有効にするかどうか
-  const withStorage = process.argv.includes('--with-storage');
+  const withStorage = process.argv.includes("--with-storage");
 
   const launchOptions: LaunchOptions = {
     headless: false,
@@ -107,7 +120,7 @@ async function main() {
   const context = await browser.newContext(contextOptions);
   const page = await context.newPage();
 
-  await page.goto(process.env.TARGET_URL || 'https://example.com', {
+  await page.goto(process.env.TARGET_URL || "https://example.com", {
     timeout: navigationTimeout,
   });
 
