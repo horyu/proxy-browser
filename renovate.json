@@ -5,11 +5,10 @@
   "packageRules": [
     {
       "matchDepNames": ["bun", "@types/bun"],
-      "groupName": "Bun runtime and types",
-      "automerge": true
+      "groupName": "Bun runtime and types"
     },
     {
-      "matchPackageNames": ["playwright"],
+      "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
     }
   ]
