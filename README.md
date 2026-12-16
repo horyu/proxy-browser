@@ -99,7 +99,7 @@ bun --bun run playwright install --with-deps
 
 ## Git hooks
 
-Run `hk install --mise` once per clone. Before each commit, hk formats staged files with `bun fmt` and runs `bun check`. Run `hk check --all` to check formatting and types without modifying files.
+`mise install` automatically runs `hk install --mise` to register Git hooks for this clone. Before each commit, hk formats staged files with `bun fmt` and runs `bun check`. Run `hk check --all` to check formatting and types without modifying files.
 
 ## Dependency updates
 
