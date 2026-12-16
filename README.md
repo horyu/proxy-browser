@@ -105,7 +105,7 @@ bun --bun run playwright install --with-deps
 
 To upgrade Bun manually to the latest release, run `mise upgrade --bump bun` and commit the changes to `.mise.toml` and `mise.lock`.
 
-Enable Renovate for this repository and require the `Bun type check` status check on `main`. Renovate attempts to merge Bun and Playwright updates separately after their checks pass. CI checks TypeScript with `bun check`.
+Enable Renovate for this repository and require the `Format and type check` status check on `main`. CI runs `hk validate` followed by `hk check --all --no-fail-fast` to report formatting and type errors in the same run. Renovate automatically merges minor and patch updates after checks pass.
 
 ## License
 
