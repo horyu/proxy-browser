@@ -4,8 +4,8 @@
   "platformAutomerge": false,
   "packageRules": [
     {
-      "matchManagers": ["mise"],
-      "matchDepNames": ["bun"],
+      "matchDepNames": ["bun", "@types/bun"],
+      "groupName": "Bun runtime and types",
       "automerge": true
     },
     {
