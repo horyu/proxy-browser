@@ -4,7 +4,7 @@ This project launches Chrome, Safari, or Firefox with proxy settings configured 
 
 ## Prerequisites
 
-This project uses [mise](https://mise.jdx.dev/) to install Bun. The `mise.lock` file records the Bun version, download URL, and checksum for each supported platform. Bun installs dependencies and runs the TypeScript entry point directly.
+This project uses [mise](https://mise.jdx.dev/) to install Bun and [hk](https://hk.jdx.dev/). The `mise.lock` file records tool versions, download URLs, and checksums. Bun installs dependencies and runs the TypeScript entry point directly.
 
 ### Installing mise
 
@@ -96,6 +96,10 @@ mise install
 bun install --frozen-lockfile
 bun --bun run playwright install --with-deps
 ```
+
+## Git hooks
+
+Run `hk install --mise` once per clone to run `bun check` before each commit. To run the check manually, use `hk check --all`.
 
 ## Dependency updates
 
