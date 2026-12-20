@@ -99,13 +99,13 @@ bun --bun run playwright install --with-deps
 
 ## Git hooks
 
-`mise install` automatically runs `hk install --mise` to register Git hooks for this clone. Before each commit, hk formats staged files with `bun fmt` and runs `bun check`. Run `hk check --all` to check formatting and types without modifying files.
+`mise install` automatically runs `hk install --mise` to register Git hooks for this clone. Before each commit, hk formats staged files with `bun fmt`, runs `bun lint index.ts`, and checks project types with `bun check`. Run `hk check --all` to run all checks without modifying files.
 
 ## Dependency updates
 
 To upgrade Bun manually to the latest release, run `mise upgrade --bump bun` and commit the changes to `.mise.toml` and `mise.lock`.
 
-Enable Renovate for this repository and require the `Format and type check` status check on `main`. CI runs `hk validate` followed by `hk check --all --no-fail-fast` to report formatting and type errors in the same run. Renovate automatically merges minor and patch updates after checks pass.
+Enable Renovate for this repository and require the `Format, lint and type check` status check on `main`. CI runs `hk validate` followed by `hk check --all --no-fail-fast` to report formatting, lint, and type errors in the same run. Renovate automatically merges minor and patch updates after checks pass.
 
 ## License
 
