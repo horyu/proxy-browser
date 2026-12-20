@@ -18,6 +18,7 @@ jobs:
       - uses: jdx/mise-action@v5.6.2
         env:
           MISE_NO_HOOKS: "1"
+      - run: mise lock --check
       - run: bun install --frozen-lockfile
       - run: hk validate
       - run: hk check --all --no-fail-fast
