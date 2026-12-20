@@ -13,6 +13,7 @@ jobs:
   check:
     name: Format, lint and type check
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.6.2
