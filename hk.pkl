@@ -4,7 +4,7 @@ import "hk:/Builtins.pkl"
 steps {
     ["format"] = Builtins.bun_fmt
     ["lint"] {
-        check = "bun lint index.ts"
+        check = "bun lint --type-aware index.ts"
     }
     ["typecheck"] {
         check = "bun check"

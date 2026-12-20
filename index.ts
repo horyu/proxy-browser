@@ -41,13 +41,14 @@ function setupStorageManagement(
     process.exit(0);
   };
 
-  process.on("SIGINT", async () => {
-    await handleShutdown("SIGINT");
-  });
-
-  process.on("SIGTERM", async () => {
-    await handleShutdown("SIGTERM");
-  });
+  for (const signal of ["SIGINT", "SIGTERM"] as const) {
+    process.on(signal, () => {
+      handleShutdown(signal).catch((error) => {
+        console.error("Failed to shut down:", error);
+        process.exit(1);
+      });
+    });
+  }
 }
 
 async function main() {
