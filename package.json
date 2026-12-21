@@ -13,7 +13,7 @@
     "firefox:storage": "bun index.ts firefox --with-storage"
   },
   "dependencies": {
-    "playwright": "1.66.0"
+    "playwright": "1.66.1"
   },
   "devDependencies": {
     "@types/bun": "1.4.5"
