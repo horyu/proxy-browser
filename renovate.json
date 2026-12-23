@@ -8,7 +8,7 @@
       "groupName": "Bun runtime and types"
     },
     {
-      "matchUpdateTypes": ["minor", "patch"],
+      "matchUpdateTypes": ["minor", "patch", "lockFileMaintenance"],
       "automerge": true
     }
   ]
